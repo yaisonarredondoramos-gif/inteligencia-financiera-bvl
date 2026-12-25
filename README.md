@@ -20,7 +20,7 @@ Código, configuración, pruebas y la página web de resultados. No incluye la b
 
 ## Página web
 
-`docs/index.html` muestra los resultados principales y se abre con doble clic. Cada actualización la regenera. Es un solo archivo que GitHub Pages puede publicar (rama `main`, carpeta `/docs`). Solo contiene indicadores calculados, un índice semanal y proyecciones: no incluye la base, los precios diarios ni los documentos originales.
+`docs/index.html` muestra los dos tableros: presupuesto contra real e indicadores. No incluye el nivel crediticio estimado, que queda solo en los archivos locales. La página se abre con doble clic. Cada actualización la regenera. Es un solo archivo que GitHub Pages puede publicar (rama `main`, carpeta `/docs`). Solo contiene estados resumidos, indicadores calculados, un índice semanal y escenarios: no incluye la base, los precios diarios ni los documentos originales.
 
 ## Uso diario
 

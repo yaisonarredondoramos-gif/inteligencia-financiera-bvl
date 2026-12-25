@@ -134,11 +134,11 @@ def libro(entidades, ruta, propia=False, ind=None):
     return excel.guardar(Path(ruta).name, hojas, Path(ruta).parent, _colores)
 
 
-def tablero(entidades, ruta, propia=False, ind=None):
+def tablero(entidades, ruta, propia=False, ind=None, inicio=None):
     """Página autónoma: no descarga nada ni envía datos."""
     r = lambda v: None if v is None else round(v)
     visibles = [c for c in LINEAS if c not in ADICIONALES]           # el tablero termina en la utilidad neta; el EBITDA queda en el Excel
-    datos = dict(propio=propia, ind=ind, fecha=date.today().isoformat(), tolerancia=presupuesto()["tolerancia"], lineas=visibles, utilidades=UTILIDADES, base=presupuesto()["anios_base"], empresas=[
+    datos = dict(propio=propia, ind=ind, inicio=inicio, fecha=date.today().isoformat(), tolerancia=presupuesto()["tolerancia"], lineas=visibles, utilidades=UTILIDADES, base=presupuesto()["anios_base"], empresas=[
         dict(n=x["nombre"], s=x["sector"], m=x["moneda"], u=x["unidad"], l=[nombres(x["plan"])[c] for c in visibles], notas=x["notas"], tc=x["tc"],
              d={a: [[[r(q[t][b][c]) for c in visibles] for b in ("real", "presupuesto", "anterior")] for t in (1, 2, 3, 4)] for a, q in x["datos"].items()}) for x in entidades])
     plantilla = (Path(__file__).parent / "tablero_plantilla.html").read_text(encoding="utf-8")

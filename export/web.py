@@ -1,12 +1,12 @@
 """docs/index.html: página pública con resultados calculados. Un solo archivo, sin servidor; GitHub Pages la publica tal cual.
 
-No incluye la base, los precios diarios ni los documentos originales: solo indicadores, un índice semanal y proyecciones."""
-import json
+Son los dos tableros sin el nivel crediticio estimado. No incluye la base, los precios diarios ni los documentos originales."""
 from datetime import date
 
 from config import RAIZ
 
 DESTINO = RAIZ / "docs"
+INICIO = "Cementos Pacasmayo"          # empresa que se ve al abrir la página
 MACRO = [("PN01273PM", "fact_macro", "Inflación, 12 meses", "%"), ("PD12301MD", "fact_tasas", "Tasa de referencia BCRP", "%"), ("PD04638PD", "fact_tipo_cambio", "Dólar, venta", "S/"),
          ("PN01728AM", "fact_macro", "PBI, variación anual", "%"), ("PD04701XD", "fact_macro", "Cobre", "cUS$/lb")]
 RATIOS = {"GENERAL": {"roe": "roe", "margen_neto": "margen_neto", "crecimiento_ventas": "crecimiento_ventas"}, "FINANCIERO": {"fin_roe": "roe", "fin_margen_neto": "margen_neto"}}
@@ -58,11 +58,15 @@ def datos(con):
 
 
 def exportar(con):
-    plantilla = (RAIZ / "export" / "web_plantilla.html").read_text(encoding="utf-8")
-    contenido = json.dumps(datos(con), ensure_ascii=False, separators=(",", ":"), allow_nan=False).replace("<", "\\u003c")
-    DESTINO.mkdir(exist_ok=True)
+    """Los dos tableros, sin el nivel crediticio estimado: ese dato queda solo en los archivos de esta PC."""
+    from engines.budget import motor
+    from .presupuesto import tablero
+    entidades = motor.entidades(con)
+    if not entidades:
+        raise RuntimeError("Falta el presupuesto de referencia: ejecute --budget")
+    d = datos(con)
+    for x in d["empresas"]:
+        x.pop("proyeccion")
+    ruta = tablero(entidades, DESTINO / "index.html", ind=d, inicio=INICIO)
     (DESTINO / ".nojekyll").touch()
-    ruta, temporal = DESTINO / "index.html", DESTINO / "index.tmp"
-    temporal.write_text(plantilla.replace("/*DATOS*/null", contenido), encoding="utf-8", newline="\n")
-    temporal.replace(ruta)
     return ruta

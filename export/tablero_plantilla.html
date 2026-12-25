@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Estado de resultados · Presupuesto contra real</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iNiIgeT0iMzgiIHdpZHRoPSIxMyIgaGVpZ2h0PSIxOCIgcng9IjUiIGZpbGw9IiM4ZmRiOTMiLz48cmVjdCB4PSIyMiIgeT0iMjciIHdpZHRoPSIxMyIgaGVpZ2h0PSIyOSIgcng9IjUiIGZpbGw9IiMwMGIwMDAiLz48cGF0aCBkPSJNNDggMTRWOSIgc3Ryb2tlPSIjMGI1ZDNiIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTQ4IDljMC00IDMtNiA3LTYgMCA0LTMgNi03IDZ6IiBmaWxsPSIjMDBiMDAwIi8+PHJlY3QgeD0iMzgiIHk9IjE0IiB3aWR0aD0iMjAiIGhlaWdodD0iNDIiIHJ4PSI4IiBmaWxsPSIjMGI1ZDNiIi8+PGNpcmNsZSBjeD0iNDQiIGN5PSIyNyIgcj0iMi4zIiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iNTIiIGN5PSIyNyIgcj0iMi4zIiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTQ0LjUgMzMuNXEzLjUgMy41IDcgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTQ0IDU2djRNNTIgNTZ2NCIgc3Ryb2tlPSIjMGI1ZDNiIiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+">
 <style>
 :root{--v:#0b5d3b;--real:#0b7a3b;--pre:#7a3fc2;--ant:#6b7280;--claro:#e6f4ec;--linea:#cfe3d7;--tinta:#17231c;--gris:#56635b;--mal:#b3400f;--fondo:#f1f6f3}
 *{box-sizing:border-box}body{margin:0;background:var(--fondo);color:var(--tinta);font:14px/1.35 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
 header{background:var(--v);color:#fff;padding:12px 18px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:end}
-h1{font-size:20px;margin:0;flex:1 1 300px}h1 small{display:block;font-size:13px;font-weight:400;opacity:.9}
+.mas{width:46px;height:46px;background:#fff;border-radius:12px;padding:4px;align-self:center;flex:none}h1{font-size:20px;margin:0;flex:1 1 240px;align-self:center}h1 small{display:block;font-size:13px;font-weight:400;opacity:.9}
 fieldset{border:0;margin:0;padding:0}legend,label.f{display:block;font-size:12px;margin-bottom:3px;padding:0}
 select,button{font:inherit;border-radius:6px;border:1px solid #ffffff80;background:#fff;color:var(--v);padding:5px 10px;cursor:pointer}
 .op{display:flex;gap:4px;flex-wrap:wrap}.op button{background:transparent;color:#fff}.op button[aria-pressed=true]{background:#fff;color:var(--v);font-weight:700}.op button:disabled{opacity:.45;cursor:default}
@@ -40,6 +41,7 @@ tr.t td{font-weight:700;background:#f4faf6}tr.m td{color:var(--gris);font-style:
 </head>
 <body>
 <header>
+<svg class="mas" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="6" y="38" width="13" height="18" rx="5" fill="#8fdb93"/><rect x="22" y="27" width="13" height="29" rx="5" fill="#00b000"/><path d="M48 14V9" stroke="#0b5d3b" stroke-width="2.5" stroke-linecap="round"/><path d="M48 9c0-4 3-6 7-6 0 4-3 6-7 6z" fill="#00b000"/><rect x="38" y="14" width="20" height="42" rx="8" fill="#0b5d3b"/><circle cx="44" cy="27" r="2.3" fill="#fff"/><circle cx="52" cy="27" r="2.3" fill="#fff"/><path d="M44.5 33.5q3.5 3.5 7 0" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M44 56v4M52 56v4" stroke="#0b5d3b" stroke-width="2.8" stroke-linecap="round"/></svg>
 <h1><span id="tit">Estado de resultados</span><small id="sub"></small></h1>
 <fieldset id="fH" hidden><legend>Hoja</legend><div class="op" id="oH"></div></fieldset>
 <div><label class="f" for="sE">Empresa</label><select id="sE"></select></div>

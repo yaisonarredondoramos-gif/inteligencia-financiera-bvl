@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estado de resultados · Presupuesto contra real</title>
+<style>
+:root{--v:#0b5d3b;--real:#0b7a3b;--pre:#7a3fc2;--ant:#6b7280;--claro:#e6f4ec;--linea:#cfe3d7;--tinta:#17231c;--gris:#56635b;--mal:#b3400f;--fondo:#f1f6f3}
+*{box-sizing:border-box}body{margin:0;background:var(--fondo);color:var(--tinta);font:14px/1.35 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--v);color:#fff;padding:12px 18px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:end}
+h1{font-size:20px;margin:0;flex:1 1 300px}h1 small{display:block;font-size:13px;font-weight:400;opacity:.9}
+fieldset{border:0;margin:0;padding:0}legend,label.f{display:block;font-size:12px;margin-bottom:3px;padding:0}
+select,button{font:inherit;border-radius:6px;border:1px solid #ffffff80;background:#fff;color:var(--v);padding:5px 10px;cursor:pointer}
+.op{display:flex;gap:4px;flex-wrap:wrap}.op button{background:transparent;color:#fff}.op button[aria-pressed=true]{background:#fff;color:var(--v);font-weight:700}.op button:disabled{opacity:.45;cursor:default}
+.claro .op button,.op.claro button{color:var(--v);border-color:var(--v)}.op.claro button[aria-pressed=true]{background:var(--v);color:#fff}
+:focus-visible{outline:3px solid #f5b83d;outline-offset:1px}
+main{display:grid;grid-template-columns:minmax(640px,46%) minmax(0,1fr);gap:12px;padding:12px 18px}
+section{background:#fff;border:1px solid var(--linea);border-radius:8px;min-width:0;overflow:hidden}
+h2{background:var(--v);color:#fff;font-size:14px;margin:0;padding:6px 12px;display:flex;justify-content:space-between;gap:8px}h2 span{font-weight:400}
+.desliza{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:5px 7px;text-align:right;white-space:nowrap;border-bottom:1px solid #edf3ef}
+th{background:var(--claro);color:var(--v);font-size:12.5px;position:sticky;top:0}th.var{background:#efe7fa;color:#5a2a99}th:first-child,td:first-child,td.i,th.i{text-align:left}
+tr.t td{font-weight:700;background:#f4faf6}tr.m td{color:var(--gris);font-style:italic;font-size:13px}tr.m td:first-child{padding-left:22px}
+.b{color:var(--real);font-weight:600}.d{color:var(--mal);font-weight:600}
+#pl td{font-size:13px}.der{display:grid;gap:12px;align-content:start;min-width:0}.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.kpi section{padding:9px 13px}.kpi b{font-size:22px;display:block}.kpi small{color:var(--gris)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}svg{display:block;width:100%;height:auto}svg text{font-size:12px;fill:var(--gris)}
+.ley{display:flex;gap:16px;font-size:12.5px;padding:6px 12px 0;color:var(--gris)}.ley i{display:inline-block;width:20px;border-top:3px solid var(--real);vertical-align:middle;margin-right:5px}.ley i.p{border-top:3px dashed var(--pre)}
+.abajo{grid-column:1/-1}.barra{display:flex;gap:12px;align-items:center;padding:8px 12px;flex-wrap:wrap}
+#emp td button{border:0;background:none;padding:0;color:var(--v);text-decoration:underline;text-align:left}#emp tr.sel td{background:var(--claro)}
+#nota{margin:0;padding:8px 12px;color:var(--gris);font-size:13px}#nota b{color:var(--mal)}footer{padding:0 18px 18px;color:var(--gris);font-size:13px;max-width:120ch}
+#globo{position:fixed;display:none;pointer-events:none;background:#17231c;color:#fff;border-radius:6px;padding:6px 10px;font-size:13px;white-space:pre-line;z-index:5}
+@media(max-width:1080px){main{grid-template-columns:minmax(0,1fr)}}@media(max-width:640px){.g,.kpi{grid-template-columns:1fr}header,main{padding-left:10px;padding-right:10px}}
+#m2{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}[hidden]{display:none!important}.todo{grid-column:1/-1}.tira{display:grid;grid-template-columns:repeat(5,1fr)}.tira div{padding:8px 13px;border-left:1px solid var(--linea)}.tira div:first-child{border:0}.tira b{display:block;font-size:17px}.tira small{color:var(--gris)}
+.cred{padding:12px 14px}.letra{display:flex;gap:16px;align-items:center}.letra strong{font-size:54px;line-height:1;letter-spacing:-1px}.z{display:inline-block;border-radius:20px;padding:2px 11px;font-weight:700;font-size:13px}
+.SEGURA{color:#0b5d3b;background:#d6f2e0}.GRIS{color:#6b4700;background:#fbeecb}.RIESGO{color:#9a3412;background:#fde3d3}.NO{color:#4b5563;background:#eceff1}
+.esc{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin:14px 0 12px}.esc span{text-align:center;padding:5px 0;font-size:12.5px;border-radius:4px;opacity:.75}.esc span.si{opacity:1;font-weight:700;outline:3px solid var(--tinta)}
+.cred table td{font-size:13px}.cred p{margin:10px 0 0;font-size:13px;color:var(--gris)}#ind th button{border:0;background:none;padding:0;color:inherit;font-weight:700}#ind td button{border:0;background:none;padding:0;color:var(--v);text-decoration:underline}#ind tr.sel td{background:var(--claro)}
+@media(max-width:1080px){#m2{grid-template-columns:minmax(0,1fr)}}@media(max-width:640px){.tira{grid-template-columns:1fr 1fr}.tira div{border:0}}
+@media print{header,h2{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header>
+<h1><span id="tit">Estado de resultados</span><small id="sub"></small></h1>
+<fieldset id="fH" hidden><legend>Hoja</legend><div class="op" id="oH"></div></fieldset>
+<div><label class="f" for="sE">Empresa</label><select id="sE"></select></div>
+<div class="h1"><label class="f" for="sA">Año</label><select id="sA"></select></div>
+<fieldset class="h1"><legend>Periodo</legend><div class="op" id="oV"></div></fieldset>
+<fieldset class="h1"><legend>Moneda</legend><div class="op" id="oM"></div></fieldset>
+</header>
+<main id="m1">
+<section><h2><b id="tT"></b><span id="tU"></span></h2><div class="desliza"><table><thead><tr><th>Línea</th><th>Real</th><th>Presup.</th><th class="var">R vs P</th><th class="var">R vs P %</th><th>Año ant.</th><th class="var">R vs AA</th></tr></thead><tbody id="pl"></tbody></table></div><p id="nota"></p></section>
+<div class="der"><div class="kpi" id="kpi"></div><div class="g" id="g"></div></div>
+<section class="abajo"><h2><b>Comparación</b><span id="cU"></span></h2><div class="barra"><div class="op claro" id="oL"></div></div>
+<div class="desliza"><table id="emp"><thead><tr><th>Empresa</th><th class="i">Sector</th><th class="i">Periodo</th><th>Real</th><th>Presup.</th><th class="var">R vs P</th><th class="var">R vs P %</th><th class="var i">Estado</th><th>Año ant.</th><th class="var">R vs AA</th></tr></thead><tbody></tbody></table></div></section>
+</main>
+<main id="m2" hidden>
+<section class="todo tira" id="mac"></section>
+<section><h2><b>Nivel de riesgo crediticio</b><span>estimado</span></h2><div class="cred" id="cre"></div></section>
+<div class="der"><div class="kpi" id="k2"></div><div class="g" id="g2"></div></div>
+<section class="todo"><h2><b>Comparación</b><span>Toca un encabezado para ordenar</span></h2><div class="desliza"><table id="ind"><thead><tr></tr></thead><tbody></tbody></table></div></section>
+<section><h2><b>¿Qué pasaría si…?</b><span>14 acciones, mismo peso</span></h2><div class="desliza"><table><tbody id="esc"></tbody></table></div></section>
+<section><h2><b>Riesgo y retorno</b><span>en soles</span></h2><div id="disp"></div></section>
+</main>
+<footer id="pie"></footer>
+<div id="globo"></div>
+<script>
+const D=/*DATOS*/null,$=x=>document.getElementById(x),L=D.lineas,U=new Set(D.utilidades),ix=c=>L.indexOf(c),R=0,P=1,A=2;
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const nf=new Intl.NumberFormat("es-PE",{maximumFractionDigits:0,useGrouping:true}),n=v=>v==null?"–":nf.format(v).replace("-0","0"),pc=(v,s)=>v==null?"–":(s&&v>0?"+":"")+(v*100).toFixed(1)+" %",mas=v=>v==null?"–":(v>0?"+":"")+n(v);
+const ini=D.empresas.findIndex(e=>e.n=="Alicorp"),E={e:ini<0?0:ini,a:null,v:"A",m:"O",l:"ventas",h:"1"},I=D.ind,O={k:"n",s:1};
+const conReal=(e,a)=>{const r=[];for(let t=1;t<5;t++){if(e.d[a]?.[t-1][R][0]==null)break;r.push(t)}return r};
+const periodo=(e,a)=>{if(E.v!="A")return[+E.v];const r=conReal(e,a);return r.length?r:[1,2,3,4]};
+const nomP=ts=>ts.length==4?"Año completo":ts.length>1?"Acumulado T1 a T"+ts.at(-1):"T"+ts[0];
+const suma=(e,a,ts,b,c,m)=>{let s=0;for(const t of ts){const v=e.d[a]?.[t-1][b][ix(c)],k=m=="S"?e.tc[a]?.[t]:1;if(v==null||!k)return null;s+=v*k}return s};
+const comp=(p,r,ut)=>{if(p==null||r==null)return{};const d=r-p,q=p==0||(ut&&p<0)?null:d/Math.abs(p);return{d,q,s:d==0||(q!=null&&Math.abs(q)<=D.tolerancia)?"En línea":d>0?"Favorable":"Desfavorable"}};
+const ce=s=>s=="Favorable"?"b":s=="Desfavorable"?"d":"",cl=v=>v==null||Math.abs(v)<1e-9?"":v>0?"b":"d",flecha=s=>s=="Favorable"?"▲ ":s=="Desfavorable"?"▼ ":s?"● ":"";
+const simb=(e,m)=>(e.u=="miles"?"miles de ":"")+(m=="S"||e.m=="PEN"?"soles":"dólares");
+function botones(id,ops,k,off=()=>false){$(id).innerHTML=ops.map(([v,t])=>`<button data-v="${v}" aria-pressed="${E[k]==v}" ${off(v)?"disabled":""}>${esc(t)}</button>`).join("");$(id).onclick=ev=>{const b=ev.target.closest("button");if(b&&!b.disabled){E[k]=b.dataset.v;pinta();$(id).querySelector(`[data-v="${E[k]}"]`)?.focus()}}}
+function grafico(tit,e,f,fmt){
+ const anios=Object.keys(e.d).map(Number).filter(a=>a<=E.a&&a>E.a-3),q=[];for(const a of anios)for(let t=1;t<5;t++)q.push({a,t,r:f(a,t,R),p:f(a,t,P)});
+ const v=q.flatMap(x=>[x.r,x.p]).filter(x=>x!=null),W=430,H=180,l=14,r=78,s=16,b=26;if(!v.length)return`<section><h2>${tit}</h2><p style="padding:20px">Sin datos</p></section>`;
+ let lo=Math.min(...v),hi=Math.max(...v);const z=(hi-lo||Math.abs(hi)||1)*.12;lo-=z;hi+=z;const X=i=>l+(W-l-r)*(q.length>1?i/(q.length-1):.5),Y=x=>s+(H-s-b)*(hi-x)/(hi-lo);
+ const traza=k=>{let o="",on=0;q.forEach((x,i)=>{if(x[k]==null){on=0;return}o+=(on?"L":"M")+X(i).toFixed(1)+" "+Y(x[k]).toFixed(1);on=1});return o};
+ const ult=k=>{for(let i=q.length-1;i>=0;i--)if(q[i][k]!=null)return i;return-1},ir=ult("r"),ip=ult("p");let yr=ir<0?null:Y(q[ir].r),yp=ip<0?null:Y(q[ip].p),tr=yr,tp=yp;if(yr!=null&&yp!=null&&Math.abs(yr-yp)<15){const m=(yr+yp)/2,up=yr<=yp?-1:1;tr=m+up*8;tp=m-up*8}
+ let o=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${tit}: real y presupuesto por trimestre">`;if(lo<0&&hi>0)o+=`<line x1="${l}" x2="${W-r}" y1="${Y(0)}" y2="${Y(0)}" stroke="#b9c7bf"/>`;
+ q.forEach((x,i)=>{if(x.t==1)o+=`<line x1="${X(i)}" x2="${X(i)}" y1="${s}" y2="${H-b}" stroke="#edf3ef"/><text x="${X(i)}" y="${H-8}">${x.a}</text>`});
+ o+=`<path d="${traza("p")}" fill="none" stroke="var(--pre)" stroke-width="2" stroke-dasharray="6 4"/><path d="${traza("r")}" fill="none" stroke="var(--real)" stroke-width="2.5"/>`;
+ q.forEach((x,i)=>{if(x.r!=null)o+=`<circle cx="${X(i)}" cy="${Y(x.r)}" r="3.5" fill="var(--real)" stroke="#fff"/>`});
+ if(tr!=null)o+=`<text x="${X(ir)+8}" y="${tr+4}" style="fill:var(--real);font-weight:700">${fmt(q[ir].r)}</text>`;if(tp!=null)o+=`<text x="${X(ip)+8}" y="${tp+4}" style="fill:var(--pre)">${fmt(q[ip].p)}</text>`;
+ const an=(W-l-r)/Math.max(q.length-1,1);q.forEach((x,i)=>o+=`<rect x="${X(i)-an/2}" y="0" width="${an}" height="${H-b}" fill="transparent" data-t="${x.a} T${x.t}&#10;Real: ${fmt(x.r)}&#10;Presupuesto: ${fmt(x.p)}"/>`);
+ return`<section><h2>${tit}</h2><div class="ley"><span><i></i>Real</span><span><i class="p"></i>Presupuesto</span></div>${o}</svg></section>`}
+const ZN={SEGURA:"Zona segura",GRIS:"Zona gris",RIESGO:"Zona de riesgo",NO:"No aplica"},zn=z=>`<span class="z ${z}">${ZN[z]}</span>`,ult=x=>x?.credito?.at(-1),nomPer=p=>p.at(-1)=="A"?"año "+p.slice(0,4):p.slice(0,4)+" T"+p.at(-1);
+function linea(tit,pts,fmt,cortes=[]){if(pts.length<2)return`<section><h2>${tit}</h2><p style="padding:20px">Sin datos</p></section>`;
+ const W=430,H=190,l=14,r=62,s=14,b=26,v=[...pts.map(p=>p[1]),...cortes.map(c=>c[0])];let lo=Math.min(...v),hi=Math.max(...v);const z=(hi-lo||1)*.1;lo-=z;hi+=z;const X=i=>l+(W-l-r)*i/(pts.length-1),Y=y=>s+(H-s-b)*(hi-y)/(hi-lo);
+ let o=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${tit}">`;for(const[c,t]of cortes)o+=`<line x1="${l}" x2="${W-r}" y1="${Y(c)}" y2="${Y(c)}" stroke="#8a978f" stroke-dasharray="4 4"/><text x="${l+2}" y="${Y(c)-4}">${t}</text>`;
+ const cada=Math.ceil(new Set(pts.map(p=>p[0].slice(0,4))).size/6);let a="",k=0;pts.forEach((p,i)=>{const y=p[0].slice(0,4);if(y!=a){a=y;if(k++%cada==0&&X(i)<W-r-14)o+=`<text x="${X(i)}" y="${H-7}">${y}</text>`}});
+ o+=`<path d="M${pts.map((p,i)=>X(i).toFixed(1)+" "+Y(p[1]).toFixed(1)).join("L")}" fill="none" stroke="var(--real)" stroke-width="2.2"/><circle cx="${X(pts.length-1)}" cy="${Y(pts.at(-1)[1])}" r="4" fill="var(--real)"/><text x="${X(pts.length-1)+9}" y="${Y(pts.at(-1)[1])+4}" style="fill:var(--real);font-weight:700">${fmt(pts.at(-1))}</text>`;
+ const an=(W-l-r)/(pts.length-1);pts.forEach((p,i)=>o+=`<rect x="${X(i)-an/2}" y="0" width="${an}" height="${H-b}" fill="transparent" data-t="${p[2]}"/>`);return`<section><h2>${tit}</h2>${o}</svg></section>`}
+function dispersion(sel){const q=I.empresas.filter(e=>e.volatilidad!=null&&e.retorno!=null),W=640,H=300,l=50,r=20,s=16,b=40,mx=Math.max(...q.map(e=>e.volatilidad))*1.12,lo=Math.min(0,...q.map(e=>e.retorno))-.03,hi=Math.max(...q.map(e=>e.retorno))+.05,X=v=>l+(W-l-r)*v/mx,Y=v=>s+(H-s-b)*(hi-v)/(hi-lo);
+ let o=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Retorno anual y volatilidad de cada empresa">`;for(let v=0;v<mx;v+=.2)o+=`<line x1="${X(v)}" x2="${X(v)}" y1="${s}" y2="${H-b}" stroke="#edf3ef"/><text x="${X(v)}" y="${H-b+15}" text-anchor="middle">${Math.round(v*100)} %</text>`;for(let v=0;v<hi;v+=.2)o+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#dbe6df"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end">${Math.round(v*100)} %</text>`;
+ o+=`<text x="${(W+l)/2}" y="${H-6}" text-anchor="middle">Volatilidad anual (más a la derecha, más varía)</text><text transform="translate(12 ${(H-b)/2+s}) rotate(-90)" text-anchor="middle">Retorno anual</text>`;
+ const cajas=[];q.slice().sort((a,c)=>(c==sel)-(a==sel)).forEach(e=>{const x=X(e.volatilidad),y=Y(e.retorno),g=e==sel,w=e.nombre.length*6.6;let p=null;for(const[dx,dy]of[[9,4],[-w-9,4],[-w/2,-10],[-w/2,18]]){const c=[x+dx,y+dy-11,x+dx+w,y+dy+2];if(c[0]>l&&c[2]<W&&!cajas.some(k=>c[0]<k[2]&&c[2]>k[0]&&c[1]<k[3]&&c[3]>k[1])){p=[x+dx,y+dy];cajas.push(c);break}}
+  o+=`<circle cx="${x}" cy="${y}" r="${g?7:5}" fill="${g?"var(--pre)":"var(--real)"}" stroke="#fff" stroke-width="2" data-t="${esc(e.nombre)}&#10;Retorno: ${pc(e.retorno)}&#10;Volatilidad: ${pc(e.volatilidad)}"/>`;if(p)o+=`<text x="${p[0]}" y="${p[1]}" ${g?'style="fill:var(--pre);font-weight:700"':""}>${esc(e.nombre)}</text>`});return o+"</svg>"}
+const COL=[["n","Empresa",e=>e.nombre],["s","Sector",e=>e.sector],["c","Nivel",e=>ult(e)?.[5]],["p","Puntaje",e=>ult(e)?.[5]],["z","Zona",e=>ult(e)?.[5]],["roe","ROE",e=>e.roe],["mn","Margen neto",e=>e.margen_neto],["re","Retorno anual",e=>e.retorno],["vo","Volatilidad",e=>e.volatilidad],["be","Beta",e=>e.beta],["va","VaR 95 % diario",e=>e.var95]];
+function hoja2(){const nom=D.empresas[E.e].n,x=I.empresas.find(e=>e.nombre==nom)??I.empresas[0],u=ult(x);
+ $("mac").innerHTML=I.macro.map(m=>`<div><small>${esc(m.nombre)}</small><b>${m.unidad=="S/"?"S/ "+m.valor.toFixed(3):m.unidad=="%"?m.valor.toFixed(2)+" %":m.valor.toFixed(1)+" "+esc(m.unidad)}</b><small>${m.fecha.split("-").reverse().join("/")}</small></div>`).join("");
+ const G=[["AAA","SEGURA"],["AA","SEGURA"],["A","SEGURA"],["BBB",""],["BB","GRIS"],["B",""],["CCC","RIESGO"],["D","RIESGO"]],g=u?.[6].replace(/[+-]/,""),fam=(t,z)=>t==g?u[7]:z||(t=="BBB"?"SEGURA":"RIESGO");
+ $("cre").innerHTML=!u?`<div class="letra"><strong>–</strong><div>${zn("NO")}<br>${esc(x.nombre)}</div></div><p>${x.financiera?"Este modelo no se aplica a bancos ni grupos financieros: no informan activo ni pasivo corriente.":"Faltan datos para calcularlo."}</p>`:
+ `<div class="letra"><strong class="${u[7]}" style="background:none">${u[6]}</strong><div>${zn(u[7])}<br><b>${esc(x.nombre)}</b> · ${nomPer(u[0])}<br>Puntaje ${u[5].toFixed(2)}</div></div><div class="esc">${G.map(([t,z])=>`<span class="${fam(t,z)} ${t==g?"si":""}">${t}</span>`).join("")}</div>
+ <table><thead><tr><th>Qué lo explica</th><th>Valor</th><th>Puntos</th></tr></thead><tbody>${I.factores.map(([p,n],i)=>`<tr><td>${esc(n)}</td><td>${i==3?u[4].toFixed(2)+" veces":pc(u[i+1])}</td><td class="${p*u[i+1]<0?"d":""}">${(p*u[i+1]>0?"+":"")+(p*u[i+1]).toFixed(2)}</td></tr>`).join("")}<tr><td>Constante del modelo</td><td></td><td>+${I.constante.toFixed(2)}</td></tr></tbody></table>
+ <p><b>No es la nota de una agencia.</b> Modelo Z″ de Altman (2005), solo con datos contables. Puede diferir mucho de Fitch, Moody's o S&amp;P.</p>`;
+ $("k2").innerHTML=[["ROE",pc(x.roe)],["Margen neto",pc(x.margen_neto)],["Crecimiento de ventas",pc(x.crecimiento_ventas,1)],["Volatilidad anual",pc(x.volatilidad)],["Beta",x.beta==null?"–":x.beta.toFixed(2)],["Mayor caída, 3 años",pc(x.caida)]].map(([a,b])=>`<section><small>${a}</small><b>${b}</b></section>`).join("");
+ $("g2").innerHTML=linea("Puntaje crediticio",(x.credito??[]).map(c=>[c[0],c[5],`${nomPer(c[0])}&#10;${c[6]} · ${c[5].toFixed(2)}`]),p=>u[6],[[5.85,"Segura"],[4.5,"Riesgo"]])+linea("Valor de 100 soles",x.indice.map(i=>[...i,`${i[0].split("-").reverse().join("/")}&#10;S/ ${n(i[1])}`]),p=>"S/ "+n(p[1]));
+ const f=COL.find(c=>c[0]==O.k)[2],filas=I.empresas.slice().sort((a,b)=>{const p=f(a),q=f(b);return p==null?1:q==null?-1:(typeof p=="string"?p.localeCompare(q,"es"):p-q)*O.s});
+ $("ind").tHead.rows[0].innerHTML=COL.map(([k,t])=>`<th class="${"nscz".includes(k)?"i":""}" aria-sort="${O.k==k?O.s>0?"ascending":"descending":"none"}"><button data-k="${k}">${t}${O.k==k?O.s>0?" ↑":" ↓":""}</button></th>`).join("");
+ $("ind").tBodies[0].innerHTML=filas.map(e=>{const c=ult(e);return`<tr class="${e==x?"sel":""}"><td><button data-n="${esc(e.nombre)}">${esc(e.nombre)}</button></td><td class="i">${esc(e.sector)}</td><td class="i"><b>${c?c[6]:"–"}</b></td><td>${c?c[5].toFixed(2):"–"}</td><td class="i">${zn(c?c[7]:"NO")}</td><td>${pc(e.roe)}</td><td>${pc(e.margen_neto)}</td><td>${pc(e.retorno)}</td><td>${pc(e.volatilidad)}</td><td>${e.beta==null?"–":e.beta.toFixed(2)}</td><td>${pc(e.var95)}</td></tr>`}).join("");
+ $("esc").innerHTML=I.escenarios.map(e=>`<tr><td>${esc(e.nombre)}</td><td class="${e.valor<0?"d":"b"}">${pc(e.valor,1)}</td></tr>`).join("");$("disp").innerHTML=dispersion(x)}
+function hoja(){const dos=I&&E.h=="2";$("m1").hidden=dos;$("m2").hidden=!dos;document.querySelectorAll("header .h1").forEach(x=>x.hidden=dos);$("tit").textContent=dos?"Indicadores y riesgo":"Estado de resultados";$("sub").textContent=dos?`Mercado al ${I.corte.split("-").reverse().join("/")} · estados financieros a los últimos 12 meses`:SUB;$("pie").textContent=dos?PIE2:PIE;if(I){$("fH").hidden=false;botones("oH",[["1","1. Resultados"],["2","2. Indicadores y riesgo"]],"h")}if(dos)hoja2()}
+function pinta(){
+ const e=D.empresas[E.e],anios=Object.keys(e.d).map(Number);if(!anios.includes(E.a))E.a=anios.filter(a=>conReal(e,a).length).at(-1)??anios.at(-1);
+ $("sE").value=E.e;$("sA").innerHTML=anios.slice().reverse().map(a=>`<option ${a==E.a?"selected":""}>${a}</option>`).join("");
+ botones("oV",[["A","Acumulado"],["1","T1"],["2","T2"],["3","T3"],["4","T4"]],"v");botones("oM",[["O",e.m=="PEN"?"Soles":"Dólares"],...(e.m=="PEN"?[]:[["S","Soles"]])],"m");
+ const m=e.m=="PEN"?"O":E.m,ts=periodo(e,E.a),S=(b,c,t=ts)=>suma(e,E.a,t,b,c,m);if(e.m=="PEN")$("oM").firstChild.setAttribute("aria-pressed",true);
+ $("tT").textContent=`${e.n} · ${E.a}`;$("tU").textContent=`${nomP(ts)} · ${simb(e,m)}`;
+ $("pl").innerHTML=L.map((c,i)=>{const r=S(R,c),p=S(P,c),a=S(A,c),x=comp(p,r,U.has(c)),da=r==null||a==null?null:r-a;
+  let h=`<tr class="${U.has(c)||c=="ventas"?"t":""}"><td>${esc(e.l[i])}</td><td>${n(r)}</td><td>${n(p)}</td><td class="${ce(x.s)}">${mas(x.d)}</td><td class="${ce(x.s)}">${pc(x.q,1)}</td><td>${n(a)}</td><td class="${cl(da)}">${mas(da)}</td></tr>`;
+  if(U.has(c)){const g=(b,v)=>{const w=S(b,"ventas");return v==null||!(w>0)?null:v/w},mr=g(R,r),mp=g(P,p),ma=g(A,a),pp=(x,y)=>x==null||y==null?null:(x-y)*100,z=v=>v==null?"–":(v>0?"+":"")+v.toFixed(1)+" pp";
+   h+=`<tr class="m"><td>% de ${e.l[0]!="Ventas"?"ingresos":"ventas"}</td><td>${pc(mr)}</td><td>${pc(mp)}</td><td class="${cl(pp(mr,mp))}">${z(pp(mr,mp))}</td><td></td><td>${pc(ma)}</td><td class="${cl(pp(mr,ma))}">${z(pp(mr,ma))}</td></tr>`}return h}).join("");
+ const no=e.notas[E.a];$("nota").innerHTML=(no?`<b>Aviso:</b> ${esc(no)}. `:"")+"Costos y gastos en negativo: una diferencia positiva (+) favorece a la utilidad.";
+ $("kpi").innerHTML=["ventas","utilidad_operativa","utilidad_neta"].map(c=>{const x=comp(S(P,c),S(R,c),U.has(c));return`<section><small>${esc(e.l[ix(c)])} vs presupuesto</small><b class="${x.s=="Favorable"?"b":x.s=="Desfavorable"?"d":""}">${x.q!=null?pc(x.q,1):mas(x.d)}</b><small>${x.s?flecha(x.s)+x.s:"Sin dato real todavía"}</small></section>`}).join("");
+ const uno=c=>(a,t,b)=>suma(e,a,[t],b,c,m),mil=v=>v==null?"–":Math.abs(v)>=1e6?(v/1e6).toLocaleString("es-PE",{maximumFractionDigits:2})+(e.u=="miles"?" mil M":" M"):n(v),mm=e.u=="miles"?v=>v==null?"–":(v/1000).toLocaleString("es-PE",{maximumFractionDigits:Math.abs(v)<1e5?1:0})+" M":mil;
+ $("g").innerHTML=grafico(esc(e.l[0]),e,uno("ventas"),mm)+grafico("Utilidad operativa",e,uno("utilidad_operativa"),mm)+grafico("Utilidad neta",e,uno("utilidad_neta"),mm)+grafico("Margen operativo (%)",e,(a,t,b)=>{const u=uno("utilidad_operativa")(a,t,b),w=uno("ventas")(a,t,b);return u==null||!(w>0)?null:u/w},v=>pc(v));
+ botones("oL",[["ventas","Ventas"],["utilidad_bruta","Utilidad bruta"],["utilidad_operativa","Utilidad operativa"],["utilidad_neta","Utilidad neta"]],"l");
+ const mc=D.propio?"O":"S",T=[0,0,0],c=E.l;let ok=!D.propio,F=[];$("cU").textContent=D.propio?"en la moneda de cada archivo":`${E.a} · miles de soles`;
+ D.empresas.forEach((x,i)=>{if(!x.d[E.a])return;const t=periodo(x,E.a),v=[R,P,A].map(b=>suma(x,E.a,t,b,c,mc)),k=comp(v[1],v[0],U.has(c));v.forEach((y,j)=>{if(y==null)ok=false;else T[j]+=y});F.push([x,i,t,v,k])});
+ const fila=(a,b,p,v,k,cls)=>{const da=v[0]==null||v[2]==null?null:v[0]-v[2];return`<tr class="${cls}"><td>${a}</td><td class="i">${b}</td><td class="i">${p}</td><td>${n(v[0])}</td><td>${n(v[1])}</td><td class="${ce(k.s)}">${mas(k.d)}</td><td class="${ce(k.s)}">${pc(k.q,1)}</td><td class="i ${k.s=="Favorable"?"b":k.s=="Desfavorable"?"d":""}">${k.s?flecha(k.s)+k.s:"Sin dato real"}</td><td>${n(v[2])}</td><td class="${cl(da)}">${mas(da)}</td></tr>`};
+ $("emp").tBodies[0].innerHTML=F.map(([x,i,t,v,k])=>fila(`<button data-i="${i}">${esc(x.n)}</button>`,esc(x.s),t.length>1?"T1–T"+t.at(-1):"T"+t[0],v,k,i==E.e?"sel":"")).join("")+(ok&&F.length>1?fila(`Total ${F.length} empresas`,"","",T,comp(T[1],T[0],U.has(c)),"t"):"");hoja()}
+$("sE").innerHTML=D.empresas.map((e,i)=>`<option value="${i}">${esc(e.n)}</option>`).join("");
+$("sE").onchange=x=>{E.e=+x.target.value;pinta()};$("sA").onchange=x=>{E.a=+x.target.value;pinta()};
+$("emp").onclick=x=>{const b=x.target.closest("button");if(b){E.e=+b.dataset.i;pinta();scrollTo({top:0,behavior:"smooth"})}};
+const SUB=D.propio?"Mi presupuesto contra lo real":"Presupuesto de referencia (estimado) contra lo real";
+const PIE2="Nivel crediticio: 3.25 + 6.56·X1 + 3.26·X2 + 6.72·X3 + 1.05·X4 (Altman, 2005). Zona segura desde 5.85; zona de riesgo por debajo de 4.50. El VaR es la pérdida diaria que solo se superó en 5 % de los días. Retorno de tres años y volatilidad de un año. Los escenarios son estimaciones. Trabajo académico: no es una recomendación de inversión ni de crédito.",PIE=(D.propio?"El presupuesto es el que escribiste en la plantilla. ":`El presupuesto es una referencia estimada, no el oficial de las empresas: ventas del mismo trimestre del año anterior por su crecimiento medio de ${D.base} años, y las demás líneas según su peso habitual. Lo real viene de los informes trimestrales de la SMV, sin auditar. No es una recomendación de inversión. `)+`En línea: hasta ${D.tolerancia*100} % de diferencia. Generado el ${D.fecha.split("-").reverse().join("/")}.`;
+if(I){$("ind").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;if(b.dataset.k){O.s=O.k==b.dataset.k?-O.s:"ns".includes(b.dataset.k)?1:-1;O.k=b.dataset.k;hoja2()}else{E.e=D.empresas.findIndex(e=>e.n==b.dataset.n);pinta();scrollTo({top:0,behavior:"smooth"})}}}
+const gl=$("globo");document.addEventListener("pointermove",x=>{const t=x.target.closest?.("[data-t]");gl.style.display=t?"block":"none";if(t){gl.textContent=t.dataset.t;gl.style.left=Math.min(x.clientX+12,innerWidth-gl.offsetWidth-8)+"px";gl.style.top=Math.max(x.clientY-gl.offsetHeight-10,4)+"px"}});
+pinta();
+</script>
+</body>
+</html>

@@ -116,9 +116,21 @@ def _modelos(con):
     return f"{r['ejecutados']} modelos ejecutados, {r['no_ejecutados']} no ejecutados con su motivo, {r['proyecciones']} proyecciones y {r['escenarios']} resultados de escenarios"
 
 
+def _presupuesto(con):
+    from engines.budget import motor
+    r = motor.calcular(con)
+    return f"{r['calculados']} presupuestos de referencia (empresa y año), de {r['desde']} a {r['hasta']}; {r['sin_base']} sin datos suficientes"
+
+
 # Los modelos van después de los dos motores: usan sus resultados.
-MOTORES = {"Finanzas corporativas": _corporativo, "Inversión y riesgo": _mercado, "Modelos y proyecciones": _modelos}
-LIBROS = {"Excel de finanzas corporativas": "corporativo", "Excel de inversión y riesgo": "mercado", "Excel macroeconómico": "macro", "Excel de las empresas": "empresas", "Página web": "web"}
+def _credito(con):
+    from engines.credit.motor import calcular
+    r = calcular(con)
+    return f"{r['empresas']} empresas y {r['periodos']} informes con nivel estimado; {r['no_aplica']} entidades financieras fuera del modelo"
+
+
+MOTORES = {"Finanzas corporativas": _corporativo, "Inversión y riesgo": _mercado, "Modelos y proyecciones": _modelos, "Presupuesto de referencia": _presupuesto, "Nivel crediticio estimado": _credito}
+LIBROS = {"Excel de finanzas corporativas": "corporativo", "Excel de inversión y riesgo": "mercado", "Excel macroeconómico": "macro", "Excel de las empresas": "empresas", "Excel y tablero de presupuesto": "presupuesto", "Página web": "web"}
 
 
 def exportar_libro(con, modulo):
@@ -184,6 +196,15 @@ def pronosticar(con):
     ejec = con.execute("INSERT INTO log_actualizacion (comando,inicio) VALUES ('forecast',?)", (db.ahora(),)).lastrowid
     motores = procesar_motores(con, ejec, ["Modelos y proyecciones"], [*list(LIBROS)[:3], "Página web"])
     estado = "FALLIDO" if motores[0]["estado"] != "EXITOSO" else "EXITOSO" if all(m["estado"] == "EXITOSO" for m in motores) else "PARCIAL"
+    con.execute("UPDATE log_actualizacion SET fin=?, estado=?, resumen_json=? WHERE id_ejecucion=?", (db.ahora(), estado, json.dumps(motores, ensure_ascii=False), ejec))
+    return motores
+
+
+def presupuestar(con):
+    """Recalcula solo el presupuesto de referencia, su Excel y su tablero. Tarda segundos y no usa internet."""
+    ejec = con.execute("INSERT INTO log_actualizacion (comando,inicio) VALUES ('budget',?)", (db.ahora(),)).lastrowid
+    motores = procesar_motores(con, ejec, ["Presupuesto de referencia", "Nivel crediticio estimado"], ["Excel y tablero de presupuesto"])
+    estado = "EXITOSO" if all(m["estado"] == "EXITOSO" for m in motores) else "FALLIDO"
     con.execute("UPDATE log_actualizacion SET fin=?, estado=?, resumen_json=? WHERE id_ejecucion=?", (db.ahora(), estado, json.dumps(motores, ensure_ascii=False), ejec))
     return motores
 

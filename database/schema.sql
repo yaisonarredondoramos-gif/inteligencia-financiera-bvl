@@ -64,6 +64,13 @@ CREATE TABLE IF NOT EXISTS dim_muestra_empresas (
 CREATE TABLE IF NOT EXISTS historial_seleccion_empresas (
     id INTEGER PRIMARY KEY AUTOINCREMENT, fecha TEXT NOT NULL, ticker TEXT NOT NULL, empresa TEXT,
     accion TEXT NOT NULL, motivo TEXT, detalle_json TEXT, UNIQUE (fecha, ticker, accion));
+CREATE TABLE IF NOT EXISTS fact_presupuesto (   -- presupuesto de referencia calculado; no es el oficial de la empresa
+    id_empresa TEXT NOT NULL REFERENCES dim_empresa, anio INTEGER NOT NULL, trimestre INTEGER NOT NULL, concepto TEXT NOT NULL,
+    presupuesto REAL, "real" REAL, anio_anterior REAL, moneda TEXT NOT NULL, tipo_cambio REAL, datos_hasta TEXT NOT NULL,
+    naturaleza_dato TEXT NOT NULL DEFAULT 'ESTIMADO', nota TEXT, PRIMARY KEY (id_empresa, anio, trimestre, concepto));
+CREATE TABLE IF NOT EXISTS fact_credito (   -- nivel estimado con el Z'' de Altman (mercados emergentes); no es la calificación de una agencia
+    id_empresa TEXT NOT NULL REFERENCES dim_empresa, id_periodo TEXT NOT NULL,
+    x1 REAL, x2 REAL, x3 REAL, x4 REAL, puntaje REAL, nivel TEXT, zona TEXT NOT NULL, naturaleza_dato TEXT NOT NULL, PRIMARY KEY (id_empresa, id_periodo));
 CREATE TABLE IF NOT EXISTS revision_muestra (   -- propuestas de --universe-refresh; no cambian la muestra
     fecha TEXT NOT NULL, version_muestra TEXT, corte TEXT, reglas_json TEXT, registrado TEXT,
     ticker TEXT NOT NULL, empresa TEXT, sector TEXT, en_muestra INTEGER, propuesta TEXT, estado TEXT, motivo TEXT,

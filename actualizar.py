@@ -64,7 +64,7 @@ def resumen(r):
             L.append(f"[OK] {nombre}: " + (f"{cambios:,} datos nuevos o corregidos".replace(",", " ") if cambios else "sin novedades")
                      + (f" ({f['errores']} avisos en el reporte)" if f["errores"] else ""))
     fallidos = [m for m in r["motores"] if m["estado"] != "EXITOSO"]
-    L += [f"[X]  {m['motor']}: {m['resumen']}" for m in fallidos] or ["[OK] Cálculos, los cuatro Excel y la página web actualizados"]
+    L += [f"[X]  {m['motor']}: {m['resumen']}" for m in fallidos] or ["[OK] Cálculos, los cinco Excel, el tablero y la página web actualizados"]
     return L
 
 
@@ -76,6 +76,20 @@ def _ultima():
         return con.execute("SELECT id_ejecucion, resumen_json FROM log_actualizacion ORDER BY id_ejecucion DESC LIMIT 1").fetchone() or (0, None)
     finally:
         con.close()
+
+
+def mi_presupuesto():
+    """Compara la plantilla del usuario. Un error en ella no afecta al resto de la actualización."""
+    from database import db
+    from export.presupuesto import exportar_propio
+    con = db.conectar()
+    try:
+        archivos, avisos = exportar_propio(con)
+    except Exception as e:
+        archivos, avisos = [], [str(e)]
+    finally:
+        con.close()
+    return (["[OK] Tu presupuesto comparado (carpeta mi_presupuesto, resultados)"] if archivos else []) + [f"[!]  Tu presupuesto: {x}" for x in avisos]
 
 
 def main():
@@ -90,7 +104,7 @@ def main():
         return 1
     while libros := abiertos():
         input(f"\n  Cierra estos archivos en Excel o Power BI y presiona Enter:\n    " + "\n    ".join(libros) + "\n")
-    print("\n  Suele tardar entre 15 y 30 minutos. Puedes seguir usando la computadora,\n  pero no cierres esta ventana ni abras los cuatro Excel.\n")
+    print("\n  Suele tardar entre 15 y 30 minutos. Puedes seguir usando la computadora,\n  pero no cierres esta ventana ni abras los Excel.\n")
     ctypes.windll.kernel32.SetThreadExecutionState(0x80000001)    # evita que Windows se suspenda mientras corre
     anterior = _ultima()[0] if (RAIZ / "data" / "financial.db").exists() else 0
     codigo, texto = correr(["--update", "all"])
@@ -104,6 +118,8 @@ def main():
         print("  [!]  La revisión de calidad encontró errores: mira el archivo calidad más reciente en la carpeta reports.")
     else:
         print("  [OK] Revisión de calidad sin errores")
+    for x in mi_presupuesto():
+        print("  " + x)
     reporte = re.search(r"Reporte: (.+)", texto)
     print(f"\n  Duró {r['segundos'] / 60:.0f} minutos." + (f" Reporte: {Path(reporte[1].strip()).name} (carpeta reports)" if reporte else ""))
     if "--sin-abrir" not in sys.argv:

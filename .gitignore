@@ -5,3 +5,5 @@ exports/
 __pycache__/
 *.tmp
 .env
+mi_presupuesto/
+~$*

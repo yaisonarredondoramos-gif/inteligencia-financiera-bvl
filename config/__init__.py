@@ -32,3 +32,7 @@ def riesgo():
 
 def modelos():
     return _leer("modelos.toml")
+
+
+def presupuesto():
+    return _leer("presupuesto.toml")

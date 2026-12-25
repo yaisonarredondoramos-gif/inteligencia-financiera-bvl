@@ -2,7 +2,7 @@
 
 Descarga información pública de la SMV, la BVL, el BCRP y la SUNAT para 15 empresas, la valida y la guarda en una base SQLite local. No usa inteligencia artificial para actualizarse.
 
-**Estado:** funcionan la extracción, la base de datos, la validación, los dos motores, los modelos y proyecciones, y los cuatro Excel. También la revisión de la muestra. Todavía **no** están los flujos con navegador.
+**Estado:** funcionan la extracción, la base de datos, la validación, los dos motores, los modelos y proyecciones, los cinco Excel y los tableros de presupuesto e indicadores. También la revisión de la muestra. Todavía **no** están los flujos con navegador.
 
 ## Instalación (Windows)
 
@@ -24,7 +24,7 @@ Código, configuración, pruebas y la página web de resultados. No incluye la b
 
 ## Uso diario
 
-**Con un botón:** doble clic en `Actualizar datos BVL`, en el escritorio (o en `ACTUALIZAR.bat`, en esta carpeta). Descarga lo nuevo, recalcula, genera los cuatro Excel y la página web, revisa la calidad y abre la carpeta `exports`. Pide cerrar los Excel si están abiertos y no permite dos actualizaciones a la vez. Si mueve la carpeta del proyecto, vuelva a crear el acceso directo desde `ACTUALIZAR.bat`.
+**Con un botón:** doble clic en `Actualizar datos BVL`, en el escritorio (o en `ACTUALIZAR.bat`, en esta carpeta). Descarga lo nuevo, recalcula, genera los cinco Excel, el tablero y la página web, revisa la calidad y abre la carpeta `exports`. Pide cerrar los Excel si están abiertos y no permite dos actualizaciones a la vez. Si mueve la carpeta del proyecto, vuelva a crear el acceso directo desde `ACTUALIZAR.bat`.
 
 **Con comandos:**
 
@@ -40,7 +40,8 @@ Pide solo lo nuevo, valida, publica, recalcula los dos motores, regenera los Exc
 | `--update smv` (o `bvl`, `bcrp`, `sunat`) | Actualiza una sola fuente |
 | `--update smv --historico` | Vuelve a revisar toda la historia desde 2015 |
 | `--process` | Reinterpreta los originales guardados y recalcula los motores, sin internet (unos 6 minutos) |
-| `--export` | Genera los cuatro Excel y la página web desde la base (unos 4 minutos) |
+| `--budget` | Compara presupuesto y real: la referencia y su plantilla, sin internet (segundos) |
+| `--export` | Genera los cinco Excel, el tablero y la página web desde la base (unos 4 minutos) |
 | `--validate` | Controles de calidad; detalle en `reports/calidad_*.csv` |
 | `--status` | Estado de las fuentes y cantidad de datos |
 | `--universe` | Empresas, criterios y cobertura |
@@ -160,8 +161,27 @@ Sus resultados son **estimados**, no observados. Parámetros en `config/modelos.
 - Cada fecha de corte se conserva en `fact_forecast`, para comparar después lo proyectado con lo ocurrido.
 - Los datos macro usados son los vigentes hoy, ya revisados; en su momento pudieron ser otros.
 
+## Presupuesto contra real
+
+Doble clic en `PRESUPUESTO.bat` (o `python main.py --budget`). También se actualiza con el botón principal.
+
+**1. Referencia de las 15 empresas**, en `exports/`: `Tablero_Presupuesto.html` se abre con doble clic y `Presupuesto_vs_Real.xlsx` sirve para Excel o Power BI.
+
+- **Es una estimación, no el presupuesto oficial de las empresas.** Ventas: mismo trimestre del año anterior por el crecimiento medio de tres años. Demás líneas: ventas presupuestadas por su peso habitual en ese trimestre.
+- Cada año usa solo informes de años anteriores. El de un año nuevo aparece cuando se publica el cuarto trimestre anterior.
+- La hoja `Precision` la compara con repetir el año anterior. No acierta más: úsela para comparar, no para predecir.
+- Costos y gastos van en negativo: una diferencia positiva favorece a la utilidad. `EN LÍNEA` es hasta 5 % de diferencia.
+- **EBITDA (solo en el Excel; el tablero termina en la utilidad neta):** utilidad operativa más depreciación y amortización. Solo Cerro Verde, Pacasmayo y Backus publican la depreciación en su flujo de efectivo de la SMV; las demás quedan como `NO INFORMADO`. En bancos no se calcula.
+- **Hoja 2 del tablero, "Indicadores y riesgo":** ROE, margen, beta, volatilidad, VaR, escenarios y un nivel crediticio **estimado** (AAA a D) con el puntaje Z'' de Altman (2005) para mercados emergentes (`engines/credit`, tabla `fact_credito`). No es la calificación de una agencia: solo usa cuatro razones contables. No se aplica a Credicorp ni BBVA.
+- La nota avisa si la empresa cambió la presentación de cuentas o si los trimestres no suman el informe anual.
+
+**2. Presupuesto propio**, en `mi_presupuesto/`: llene `Plantilla_presupuesto.xlsx`, guárdela, ciérrela y ejecute `PRESUPUESTO.bat`. El resultado queda en `mi_presupuesto/resultados/`. Para otra empresa o año, haga una copia de la plantilla en la misma carpeta. Si escribe una de las 15 empresas y deja vacío lo real, se toma de la SMV.
+
+Esa carpeta **no se sube a GitHub** y sus datos no entran a la base. Haga sus propias copias de respaldo.
+
 ## Configuración (`config/`)
 
+- `presupuesto.toml`: años de base y tolerancia de la comparación.
 - `settings.toml`: fechas, pausas, reintentos y tolerancias.
 - `universe.toml`: empresas. Para retirar una, `en_muestra = false`; su historia se conserva. Para agregar una, copie un bloque con un `id` nuevo.
 - `plan_cuentas.toml`: equivalencia entre conceptos y cuentas de la SMV.

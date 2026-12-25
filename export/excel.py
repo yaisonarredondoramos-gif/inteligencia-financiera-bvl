@@ -2,7 +2,7 @@
 import warnings
 from datetime import date
 
-from openpyxl import Workbook
+from openpyxl import Workbook, load_workbook
 from openpyxl.cell import WriteOnlyCell
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
@@ -11,15 +11,19 @@ from openpyxl.worksheet.table import Table, TableStyleInfo
 from config import RAIZ
 
 CARPETA = RAIZ / "exports"
-FORMATOS = {"fecha": "yyyy-mm-dd", "miles": "#,##0;[Red]-#,##0", "decimal": "0.0000", "entero": "0"}
+FORMATOS = {"fecha": "yyyy-mm-dd", "miles": "#,##0;[Red]-#,##0", "decimal": "0.0000", "entero": "0", "pct": "0.0%"}
 
 
 def _fecha(v):
     return date.fromisoformat(v[:10]) if v else None
 
 
-def guardar(nombre, hojas):
-    """hojas: [(titulo, [(columna, ancho, formato)], filas)]. Reemplaza el archivo solo si se escribió completo."""
+def guardar(nombre, hojas, carpeta=None, ajustar=None):
+    """hojas: [(titulo, [(columna, ancho, formato)], filas)]. Reemplaza el archivo solo si se escribió completo.
+
+    `ajustar(libro)` permite dar formato antes de publicarlo.
+    """
+    carpeta = carpeta or CARPETA
     libro = Workbook(write_only=True)
     negrita, relleno = Font(bold=True, color="FFFFFF"), PatternFill("solid", fgColor="1F3864")
     for titulo, columnas, filas in hojas:
@@ -57,9 +61,14 @@ def guardar(nombre, hojas):
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")     # aviso de openpyxl: las columnas ya se definieron arriba
             hoja.add_table(tabla)
-    CARPETA.mkdir(exist_ok=True)
-    ruta, temporal = CARPETA / nombre, CARPETA / f"~{nombre}.tmp"
+    carpeta.mkdir(parents=True, exist_ok=True)
+    ruta, temporal = carpeta / nombre, carpeta / f"~{nombre}.tmp"
     libro.save(temporal)
+    if ajustar:
+        with open(temporal, "rb") as f:
+            libro = load_workbook(f)
+        ajustar(libro)
+        libro.save(temporal)
     try:
         temporal.replace(ruta)
     except PermissionError:

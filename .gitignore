@@ -1,0 +1,7 @@
+data/
+logs/
+reports/
+exports/
+__pycache__/
+*.tmp
+.env

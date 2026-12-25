@@ -1,0 +1,51 @@
+# Parámetros del motor de inversión y riesgo. Todo se calcula en soles.
+indice = "PD38026MD"            # Índice General de la BVL, publicado por el BCRP
+tasa_libre_riesgo = "PD04692MD" # tasa interbancaria en soles, % anual
+ruedas_anio = 252
+
+[ventanas]
+volatilidad_ruedas = [63, 252]
+semanas_beta = [104, 260]
+semanas_desempeno = 156
+ruedas_var = 756
+semanas_correlacion = 104
+
+[minimos]
+retornos_beta = 60
+retornos_var = 500
+cobertura = 0.80                # parte de las ruedas (o semanas) de la ventana con precio de cierre
+
+[portafolio]
+semanas_estimacion = 156
+peso_maximo = 0.25              # supuesto
+costo_transaccion = 0.005       # supuesto: 0.5 % del monto negociado, incluida la compra inicial
+meses_rebalanceo = 3
+
+# Activos sin beta, VaR ni portafolios. Se conservan sus precios, rendimientos y volatilidad.
+[[excluir]]
+ticker = "CASAGRC1"
+motivo = "Excluida por decisión del usuario (2026-12-23): precio de cierre en solo 73 % de las ruedas del último año"
+
+# Ajustes de precio que no figuran entre los dividendos de la BVL.
+[[ajuste]]
+ticker = "VOLCABC1"
+fecha = "2024-05-22"
+factor = 0.834734               # 0.298 / 0.357: cierre anterior ajustado por la propia BVL ese día
+motivo = "Escisión: hecho de importancia del 2024-05-07 (fecha de registro y canje por escisión)"
+
+# Reducciones de capital con devolución de aportes: la BVL las lista como dividendo, pero cancelan acciones.
+# fraccion_cancelada sale del capital emitido en los balances trimestrales de la SMV.
+[[reduccion_capital]]
+ticker = "ORYGENC1"
+fecha_corte = "2018-10-23"
+fraccion_cancelada = 0.018798   # capital: 2 545 960 -> 2 498 101 (miles)
+
+[[reduccion_capital]]
+ticker = "ORYGENC1"
+fecha_corte = "2021-08-24"
+fraccion_cancelada = 0.156119   # 2 498 101 -> 2 108 101
+
+[[reduccion_capital]]
+ticker = "ORYGENC1"
+fecha_corte = "2022-07-12"
+fraccion_cancelada = 0.270386   # 2 108 101 -> 1 538 101

@@ -1,0 +1,65 @@
+# Equivalencia entre los conceptos del análisis y las cuentas de la SMV.
+# cuentas: nombres aceptados (la SMV cambió algunos en 2016). Se usa el primero que aparezca.
+# grupo:   parte del balance donde debe estar; varias cuentas se repiten en corriente y no corriente.
+# sumar:   suma todas las apariciones en los grupos indicados.
+# vacio:   "cero" si no informarla equivale a no tenerla; "nulo" si no se puede suponer.
+
+tasa_impuesto = { "2015" = 0.28, "2016" = 0.28, "2017" = 0.295 }   # tasa general; rige hasta el siguiente año indicado
+
+[GENERAL.SITUACION_FINANCIERA]
+efectivo              = { cuentas = ["efectivo_y_equivalentes_al_efectivo"], vacio = "cero" }
+cuentas_por_cobrar    = { cuentas = ["cuentas_por_cobrar_comerciales", "cuentas_por_cobrar_comerciales_neto"], grupo = ["ACTIVO_CORRIENTE"], vacio = "nulo" }
+por_cobrar_relacionadas = { cuentas = ["cuentas_por_cobrar_a_entidades_relacionadas"], grupo = ["ACTIVO_CORRIENTE"], vacio = "cero" }
+inventarios           = { cuentas = ["inventarios"], grupo = ["ACTIVO_CORRIENTE"], vacio = "nulo" }
+activo_corriente      = { cuentas = ["total_activos_corrientes"], vacio = "nulo" }
+activo_total          = { cuentas = ["total_activos", "total_de_activos"], vacio = "nulo" }
+cuentas_por_pagar     = { cuentas = ["cuentas_por_pagar_comerciales"], grupo = ["PASIVO_CORRIENTE"], vacio = "nulo" }
+deuda_corriente       = { cuentas = ["otros_pasivos_financieros"], grupo = ["PASIVO_CORRIENTE"], vacio = "cero" }
+deuda_no_corriente    = { cuentas = ["otros_pasivos_financieros"], grupo = ["PASIVO_NO_CORRIENTE"], vacio = "cero" }
+pasivo_corriente      = { cuentas = ["total_pasivos_corrientes"], vacio = "nulo" }
+pasivo_total          = { cuentas = ["total_pasivos"], vacio = "nulo" }
+patrimonio_controladora = { cuentas = ["patrimonio_atribuible_a_los_propietarios_de_la_controladora"], vacio = "nulo" }
+patrimonio_total      = { cuentas = ["total_patrimonio"], vacio = "nulo" }
+
+[GENERAL.RESULTADOS]
+ventas                = { cuentas = ["ingresos_de_actividades_ordinarias"], vacio = "nulo" }
+costo_ventas          = { cuentas = ["costo_de_ventas"], vacio = "nulo" }
+utilidad_bruta        = { cuentas = ["ganancia_perdida_bruta"], vacio = "nulo" }
+utilidad_operativa    = { cuentas = ["ganancia_perdida_operativa", "ganancia_perdida_por_actividades_de_operacion"], vacio = "nulo" }
+gastos_financieros    = { cuentas = ["gastos_financieros"], vacio = "nulo" }
+utilidad_neta         = { cuentas = ["ganancia_perdida_neta_del_ejercicio"], vacio = "nulo" }
+utilidad_controladora = { cuentas = ["propietarios_de_la_controladora"], vacio = "nulo" }
+
+[GENERAL.FLUJO_EFECTIVO]
+depreciacion          = { cuentas = ["depreciacion_amortizacion_y_agotamiento"], vacio = "nulo" }
+flujo_operacion       = { patron = "^flujos_de_efectivo.*actividades_de_operacion$", vacio = "nulo" }
+flujo_inversion       = { patron = "^flujos_de_efectivo.*actividades_de_inversion$", vacio = "cero" }
+flujo_financiacion    = { patron = "^flujos_de_efectivo.*actividades_de_financiacion$", vacio = "cero" }
+compra_activo_fijo    = { cuentas = ["compra_de_propiedades_planta_y_equipo"], vacio = "cero" }
+compra_intangibles    = { cuentas = ["compra_de_activos_intangibles"], vacio = "cero" }
+dividendos_pagados    = { cuentas = ["dividendos_pagados"], vacio = "cero" }
+
+[FINANCIERO.SITUACION_FINANCIERA]
+efectivo              = { cuentas = ["disponibles"], vacio = "nulo" }
+cartera_neta          = { cuentas = ["cartera_de_creditos_neto"], grupo = ["ACTIVO_CORRIENTE", "ACTIVO_NO_CORRIENTE"], sumar = true, vacio = "nulo" }
+cartera_vencida       = { cuentas = ["cartera_de_creditos_vencidos"], vacio = "nulo" }
+cartera_judicial      = { cuentas = ["cartera_de_creditos_en_cobranza_judicial"], vacio = "nulo" }
+depositos             = { cuentas = ["obligaciones_con_el_publico"], vacio = "nulo" }
+activo_total          = { cuentas = ["total_activo"], vacio = "nulo" }
+pasivo_total          = { cuentas = ["total_pasivo"], vacio = "nulo" }
+patrimonio_controladora = { cuentas = ["patrimonio_atribuible_a_los_propietarios_de_la_controladora"], vacio = "nulo" }
+patrimonio_total      = { cuentas = ["total_patrimonio"], vacio = "nulo" }
+
+[FINANCIERO.RESULTADOS]
+ventas                = { cuentas = ["ingresos_de_actividades_ordinarias"], vacio = "nulo" }
+ingresos_intereses    = { cuentas = ["ingresos_por_intereses"], vacio = "nulo" }
+gastos_intereses      = { cuentas = ["gastos_por_intereses"], vacio = "nulo" }
+margen_bruto          = { cuentas = ["margen_bruto"], vacio = "nulo" }
+provision_creditos    = { cuentas = ["provision_para_creditos"], vacio = "nulo" }
+comisiones            = { cuentas = ["comisiones_netas"], vacio = "cero" }
+resultado_tecnico     = { cuentas = ["ingresos_egresos_tecnicos_diversos_neto"], vacio = "cero" }
+operaciones_financieras = { cuentas = ["resultados_por_operaciones_financieras_rof", "resultado_por_operaciones_financieras_rof"], vacio = "cero" }
+gastos_administracion = { cuentas = ["gastos_de_administracion"], vacio = "nulo" }
+utilidad_operativa    = { cuentas = ["resultado_de_operacion"], vacio = "nulo" }
+utilidad_neta         = { cuentas = ["resultado_neto_del_ejercicio"], vacio = "nulo" }
+utilidad_controladora = { cuentas = ["propietarios_de_la_controladora"], vacio = "nulo" }

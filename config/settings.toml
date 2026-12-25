@@ -1,0 +1,35 @@
+# Configuración general. No contiene contraseñas: ninguna fuente actual las necesita.
+[general]
+fecha_inicio = "2015-01-01"
+base_datos = "data/financial.db"
+respaldos_a_conservar = 5
+
+[http]
+user_agent = "financial-intelligence/0.1 (uso academico)"
+timeout = 120
+reintentos = 3
+
+[pausa]            # segundos entre consultas a cada fuente
+bcrp = 0.5
+bvl = 0.5
+smv = 1.0
+sunat = 1.0
+
+[bvl]
+dias_relectura = 10          # relee estos días para captar correcciones
+dias_relectura_hechos = 30
+
+[bcrp]
+meses_relectura = 24         # las series macro se revisan
+
+[smv]
+# "principal": solo la base (individual/consolidada) definida en universe.toml. "ambas": las dos.
+bases = "principal"
+anios_relectura = 1          # además del año en curso
+
+[sunat]
+dias_minimos = 28            # no vuelve a descargar archivos de 250-400 MB antes de este plazo
+
+[validacion]
+salto_precio = 0.25          # variación diaria que se marca como observada
+tolerancia_balance = 0.001   # activo frente a pasivo + patrimonio

@@ -1,0 +1,79 @@
+# Parámetros de los modelos y proyecciones. Los supuestos se pueden cambiar aquí.
+version = "1"
+significancia = 0.05
+confianza = 0.80                # nivel de los intervalos, medidos con los errores pasados de cada modelo
+# Meses en que la pandemia rompe la relación normal del PBI (caída y rebote). No se usan para ajustar los autorregresivos.
+pandemia = ["2020-03", "2021-06"]
+
+[garch]
+ruedas = 1260
+minimo = 1000                   # rendimientos de una sola rueda
+horizonte = 21
+evaluacion = 500                # últimos días usados para comparar con métodos simples
+reestimar_cada = 21
+
+[macro]
+horizonte = 12
+origenes = 60                   # meses pasados desde los que se simula la proyección
+minimo = 100
+# transformacion: "log" para precios, "nivel" para tasas y variaciones
+objetivos = [
+  { serie = "inflacion_12m", transformacion = "nivel" },
+  { serie = "pbi_var_12m", transformacion = "nivel", sin_pandemia = true },
+  { serie = "tc_venta", transformacion = "log" },
+  { serie = "tasa_referencia", transformacion = "nivel" },
+  { serie = "cobre", transformacion = "log" },
+]
+
+[empresas]
+horizonte = 5                   # trimestres
+origenes = 20
+minimo = 40
+
+[relaciones]
+variables = ["indice_bvl", "tc_venta", "cobre", "pbi_indice", "ipc"]
+en_log = ["indice_bvl", "tc_venta", "cobre", "oro", "pbi_indice", "ipc", "credito_privado"]
+cointegracion = ["indice_bvl", "tc_venta", "cobre", "oro"]
+max_rezagos = 6
+observaciones_por_parametro = 5
+# Granger mensual por pares: cada variable del primer grupo se prueba como anticipo de cada una del segundo.
+granger_origen = ["cobre", "oro", "tc_venta", "tasa_referencia", "tesoro_eeuu_10a", "expectativas_3m", "pbi_var_12m", "indice_bvl"]
+granger_destino = ["indice_bvl", "tc_venta", "inflacion_12m"]
+semanas_granger = 260
+max_rezagos_semanales = 4
+
+# Sensibilidad de las ventas y del margen operativo. Variables: promedio trimestral, variación o cambio frente a un año antes.
+[panel]
+observaciones_por_parametro = 10
+recorte = 0.05                  # el 5 % de cada extremo se limita (fusiones, minas nuevas, paralizaciones)
+percentil_extremo = 0.10
+[panel.grupos]
+MINERAS = { empresas = ["EMP001", "EMP002", "EMP005", "EMP008"], variables = ["cobre", "oro"] }
+BANCOS = { empresas = ["EMP004", "EMP007"], variables = ["pbi_var_12m", "tasa_interbancaria"] }
+RESTO_EN_SOLES = { empresas = ["EMP003", "EMP006", "EMP010", "EMP011", "EMP012", "EMP013", "EMP014", "EMP015"], variables = ["pbi_var_12m", "inflacion_12m", "tc_venta"] }
+ENGIE = { empresas = ["EMP009"], variables = ["pbi_var_12m", "tc_venta"] }
+# Escenario TENSION: hacia dónde se mueve cada variable (-1 baja, 1 sube). ALIVIO es lo contrario.
+[panel.tension]
+cobre = -1
+oro = -1
+pbi_var_12m = -1
+tasa_interbancaria = 1
+inflacion_12m = 1
+tc_venta = 1
+
+# Escenarios bursátiles. "periodo" repite lo que ocurrió entre dos fechas; "choque" es hipotético.
+[[escenario_mercado]]
+id = "INICIO_PANDEMIA_2020"
+periodo = ["2020-02-21", "2020-03-20"]
+[[escenario_mercado]]
+id = "ABRIL_AGOSTO_2021"
+periodo = ["2021-04-09", "2021-08-06"]
+[[escenario_mercado]]
+id = "CAIDA_BOLSA_20"
+choque = { mercado = -0.20 }
+[[escenario_mercado]]
+id = "CAIDA_COBRE_20"
+choque = { cobre = -0.20 }
+[[escenario_mercado]]
+id = "ALZA_DOLAR_10"
+choque = { tipo_cambio = 0.10 }

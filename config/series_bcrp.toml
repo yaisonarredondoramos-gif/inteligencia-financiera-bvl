@@ -1,0 +1,174 @@
+# tabla: fact_tipo_cambio | fact_tasas | fact_macro.  frecuencia: D, M, T
+# grupo: hoja del Excel macroeconómico (PBI, INFLACION, TASAS, TIPO_CAMBIO, OTRAS). corto: nombre de columna en Matriz_Mensual.
+# dias_vigencia: antigüedad del último dato a partir de la cual se avisa.
+[[serie]]
+codigo = "PD04638PD"
+corto = "tc_venta"
+grupo = "TIPO_CAMBIO"
+nombre = "Tipo de cambio interbancario venta"
+tabla = "fact_tipo_cambio"
+frecuencia = "D"
+unidad = "PEN por USD"
+dias_vigencia = 10
+[[serie]]
+codigo = "PD04637PD"
+corto = "tc_compra"
+grupo = "TIPO_CAMBIO"
+nombre = "Tipo de cambio interbancario compra"
+tabla = "fact_tipo_cambio"
+frecuencia = "D"
+unidad = "PEN por USD"
+dias_vigencia = 10
+[[serie]]
+codigo = "PD12301MD"
+corto = "tasa_referencia"
+grupo = "TASAS"
+nombre = "Tasa de referencia de política monetaria"
+tabla = "fact_tasas"
+frecuencia = "D"
+unidad = "%"
+dias_vigencia = 10
+[[serie]]
+codigo = "PD04692MD"
+corto = "tasa_interbancaria"
+grupo = "TASAS"
+nombre = "Tasa interbancaria en soles"
+tabla = "fact_tasas"
+frecuencia = "D"
+unidad = "%"
+dias_vigencia = 10
+[[serie]]
+codigo = "PN07807NM"
+corto = "tamn"
+grupo = "TASAS"
+nombre = "Tasa activa promedio en moneda nacional (TAMN)"
+tabla = "fact_tasas"
+frecuencia = "M"
+unidad = "%"
+dias_vigencia = 75
+[[serie]]
+codigo = "PD04719XD"
+corto = "tesoro_eeuu_10a"
+grupo = "TASAS"
+nombre = "Bono del Tesoro EE.UU. 10 años"
+tabla = "fact_tasas"
+frecuencia = "D"
+unidad = "%"
+dias_vigencia = 10
+[[serie]]
+codigo = "PN38705PM"
+corto = "ipc"
+grupo = "INFLACION"
+nombre = "IPC Lima Metropolitana (dic-2021 = 100)"
+tabla = "fact_macro"
+frecuencia = "M"
+unidad = "indice"
+dias_vigencia = 75
+[[serie]]
+codigo = "PN01271PM"
+corto = "inflacion_mensual"
+grupo = "INFLACION"
+nombre = "Inflación mensual"
+tabla = "fact_macro"
+frecuencia = "M"
+unidad = "%"
+dias_vigencia = 75
+[[serie]]
+codigo = "PN01273PM"
+corto = "inflacion_12m"
+grupo = "INFLACION"
+nombre = "Inflación 12 meses"
+tabla = "fact_macro"
+frecuencia = "M"
+unidad = "%"
+dias_vigencia = 75
+[[serie]]
+codigo = "PN01728AM"
+corto = "pbi_var_12m"
+grupo = "PBI"
+nombre = "PBI mensual, variación interanual"
+tabla = "fact_macro"
+frecuencia = "M"
+unidad = "%"
+dias_vigencia = 110
+[[serie]]
+codigo = "PN01770AM"
+corto = "pbi_indice"
+grupo = "PBI"
+nombre = "PBI mensual, índice 2007 = 100"
+tabla = "fact_macro"
+frecuencia = "M"
+unidad = "indice"
+dias_vigencia = 110
+[[serie]]
+codigo = "PN02538AQ"
+corto = "pbi_trimestral"
+grupo = "PBI"
+nombre = "PBI trimestral"
+tabla = "fact_macro"
+frecuencia = "T"
+unidad = "millones de PEN de 2007"
+dias_vigencia = 200
+[[serie]]
+codigo = "PN00502MM"
+corto = "credito_privado"
+grupo = "OTRAS"
+nombre = "Crédito al sector privado, total a TC corriente"
+tabla = "fact_macro"
+frecuencia = "M"
+unidad = "millones de PEN"
+dias_vigencia = 110
+[[serie]]
+codigo = "PN38726BM"
+corto = "terminos_intercambio_var"
+grupo = "OTRAS"
+nombre = "Términos de intercambio, variación porcentual"
+tabla = "fact_macro"
+frecuencia = "M"
+unidad = "%"
+dias_vigencia = 110
+[[serie]]
+codigo = "PD38045AM"
+corto = "expectativas_3m"
+grupo = "OTRAS"
+nombre = "Expectativas de la economía a 3 meses"
+tabla = "fact_macro"
+frecuencia = "M"
+unidad = "indice"
+dias_vigencia = 75
+[[serie]]
+codigo = "PD04709XD"
+corto = "embig_peru"
+grupo = "OTRAS"
+nombre = "EMBIG Perú"
+tabla = "fact_macro"
+frecuencia = "D"
+unidad = "puntos basicos"
+dias_vigencia = 15
+[[serie]]
+codigo = "PD04701XD"
+corto = "cobre"
+grupo = "OTRAS"
+nombre = "Cobre, Londres"
+tabla = "fact_macro"
+frecuencia = "D"
+unidad = "cUSD por libra"
+dias_vigencia = 10
+[[serie]]
+codigo = "PD04704XD"
+corto = "oro"
+grupo = "OTRAS"
+nombre = "Oro, Londres"
+tabla = "fact_macro"
+frecuencia = "D"
+unidad = "USD por onza troy"
+dias_vigencia = 10
+[[serie]]
+codigo = "PD38026MD"
+corto = "indice_bvl"
+grupo = "OTRAS"
+nombre = "Índice General BVL (S&P hasta ago-2025; luego coincide con MSCI nuam General)"
+tabla = "fact_macro"
+frecuencia = "D"
+unidad = "indice"
+dias_vigencia = 10

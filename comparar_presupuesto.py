@@ -14,8 +14,9 @@ if __name__ == "__main__":
     propio = CARPETA / "resultados" / "Tablero_mi_presupuesto.html"
     antes = propio.stat().st_mtime if propio.exists() else 0
     codigo = main()
-    if (RAIZ / "exports" / TABLERO).exists():
-        os.startfile(RAIZ / "exports" / TABLERO)
+    tablero = RAIZ / "exports" / "detalle" / TABLERO
+    if tablero.exists():
+        os.startfile(tablero)
     if propio.exists() and propio.stat().st_mtime > antes:
         os.startfile(propio)
     else:

@@ -156,8 +156,8 @@ def exportar(con):
     if not e:
         raise RuntimeError("Todavía no hay presupuesto de referencia: ejecute --budget")
     ind = indicadores(con)
-    ruta = libro(e, excel.CARPETA / LIBRO, ind=ind)
-    tablero(e, excel.CARPETA / TABLERO, ind=ind)
+    ruta = libro(e, excel.CARPETA / excel.DETALLE / LIBRO, ind=ind)
+    tablero(e, excel.CARPETA / excel.DETALLE / TABLERO, ind=ind)
     return ruta
 
 

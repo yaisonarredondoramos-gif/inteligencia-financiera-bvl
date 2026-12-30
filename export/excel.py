@@ -10,7 +10,8 @@ from openpyxl.worksheet.table import Table, TableStyleInfo
 
 from config import RAIZ
 
-CARPETA = RAIZ / "exports"
+CARPETA = RAIZ / "exports"            # aquí solo queda Base_Maestra.xlsx; los demás libros van en la subcarpeta DETALLE
+DETALLE = "detalle"
 FORMATOS = {"fecha": "yyyy-mm-dd", "miles": "#,##0;[Red]-#,##0", "decimal": "0.0000", "entero": "0", "pct": "0.0%"}
 
 
@@ -23,7 +24,7 @@ def guardar(nombre, hojas, carpeta=None, ajustar=None):
 
     `ajustar(libro)` permite dar formato antes de publicarlo.
     """
-    carpeta = carpeta or CARPETA
+    carpeta = carpeta or CARPETA / DETALLE
     libro = Workbook(write_only=True)
     negrita, relleno = Font(bold=True, color="FFFFFF"), PatternFill("solid", fgColor="1F3864")
     for titulo, columnas, filas in hojas:

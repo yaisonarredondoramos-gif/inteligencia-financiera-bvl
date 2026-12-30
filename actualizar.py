@@ -17,7 +17,7 @@ PASOS = {"BCRP": "Banco Central (inflación, dólar, tasas)", "SUNAT": "SUNAT (d
 def abiertos(carpeta=EXCEL):
     """Libros que Excel tiene abiertos: Windows no permite reemplazarlos."""
     salida = []
-    for f in carpeta.glob("*.xlsx"):
+    for f in carpeta.rglob("*.xlsx"):
         if f.name.startswith("~"):
             continue
         try:
@@ -64,7 +64,7 @@ def resumen(r):
             L.append(f"[OK] {nombre}: " + (f"{cambios:,} datos nuevos o corregidos".replace(",", " ") if cambios else "sin novedades")
                      + (f" ({f['errores']} avisos en el reporte)" if f["errores"] else ""))
     fallidos = [m for m in r["motores"] if m["estado"] != "EXITOSO"]
-    L += [f"[X]  {m['motor']}: {m['resumen']}" for m in fallidos] or ["[OK] Cálculos, los cinco Excel, el tablero y la página web actualizados"]
+    L += [f"[X]  {m['motor']}: {m['resumen']}" for m in fallidos] or ["[OK] Cálculos, la base maestra, los Excel de detalle y la página web actualizados"]
     return L
 
 

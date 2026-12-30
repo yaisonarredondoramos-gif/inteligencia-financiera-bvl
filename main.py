@@ -22,7 +22,7 @@ def argumentos():
     g.add_argument("--status", action="store_true", help="estado de fuentes y base de datos")
     g.add_argument("--universe", action="store_true", help="muestra las empresas, criterios y cobertura")
     g.add_argument("--forecast", action="store_true", help="actualiza modelos, proyecciones y escenarios, sin internet")
-    g.add_argument("--export", action="store_true", help="genera los cinco Excel, el tablero y la página web desde la base")
+    g.add_argument("--export", action="store_true", help="genera los Excel, la base maestra, el tablero y la página web desde la base")
     g.add_argument("--budget", action="store_true", help="compara presupuesto y real: la referencia y tu plantilla de mi_presupuesto, sin internet")
     g.add_argument("--universe-refresh", action="store_true", help="revisa la muestra con datos actuales y propone cambios, sin aplicarlos")
     g.add_argument("--record-flow", action="store_true", help="(pendiente)")
@@ -109,9 +109,9 @@ def main():
         print("\n".join([f"Mi presupuesto: {x}" for x in archivos] + [f"Revisar: {x}" for x in avisos]) or "Mi presupuesto: la plantilla está vacía (carpeta mi_presupuesto)")
         return 1 if avisos or any(m["estado"] != "EXITOSO" for m in motores) else 0
     elif a.export:
-        from export import corporativo, empresas, macro, mercado, presupuesto, web
+        from export import base_maestra, corporativo, empresas, macro, mercado, presupuesto, web
         fallos = 0
-        for libro in (corporativo, mercado, macro, empresas, presupuesto, web):
+        for libro in (corporativo, mercado, macro, empresas, presupuesto, base_maestra, web):
             try:
                 print("Generado:", libro.exportar(con))
             except RuntimeError as e:

@@ -130,7 +130,7 @@ def _credito(con):
 
 
 MOTORES = {"Finanzas corporativas": _corporativo, "Inversión y riesgo": _mercado, "Modelos y proyecciones": _modelos, "Presupuesto de referencia": _presupuesto, "Nivel crediticio estimado": _credito}
-LIBROS = {"Excel de finanzas corporativas": "corporativo", "Excel de inversión y riesgo": "mercado", "Excel macroeconómico": "macro", "Excel de las empresas": "empresas", "Excel y tablero de presupuesto": "presupuesto", "Página web": "web"}
+LIBROS = {"Excel de finanzas corporativas": "corporativo", "Excel de inversión y riesgo": "mercado", "Excel macroeconómico": "macro", "Excel de las empresas": "empresas", "Excel y tablero de presupuesto": "presupuesto", "Base maestra": "base_maestra", "Página web": "web"}
 
 
 def exportar_libro(con, modulo):

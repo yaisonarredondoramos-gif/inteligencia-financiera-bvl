@@ -10,7 +10,7 @@ from openpyxl.worksheet.table import Table, TableStyleInfo
 
 from config import RAIZ
 
-CARPETA = RAIZ / "exports"            # aquí solo queda Base_Maestra.xlsx; los demás libros van en la subcarpeta DETALLE
+CARPETA = RAIZ / "exports"            # aquí quedan Base_Maestra.xlsx y el tablero HTML; los demás libros van en la subcarpeta DETALLE
 DETALLE = "detalle"
 FORMATOS = {"fecha": "yyyy-mm-dd", "miles": "#,##0;[Red]-#,##0", "decimal": "0.0000", "entero": "0", "pct": "0.0%"}
 

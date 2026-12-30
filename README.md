@@ -35,7 +35,7 @@ flowchart LR
 | `t_Macro` | Dólar, tasas, inflación, PBI y metales | `fecha` |
 | `t_Empresas`, `t_Calendario`, `t_Lineas` | Tablas de apoyo | |
 
-El detalle completo queda en `exports/detalle/`.
+`exports/Tablero_Presupuesto.html` es un tablero que se abre con doble clic. El detalle completo queda en `exports/detalle/`.
 
 ## Uso
 

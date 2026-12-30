@@ -165,7 +165,7 @@ Sus resultados son **estimados**, no observados. Parámetros en `config/modelos.
 
 Doble clic en `PRESUPUESTO.bat` (o `python main.py --budget`). También se actualiza con el botón principal.
 
-**1. Referencia de las 15 empresas**, en `exports/detalle/`: `Tablero_Presupuesto.html` se abre con doble clic y `Presupuesto_vs_Real.xlsx` sirve para Excel o Power BI.
+**1. Referencia de las 15 empresas**, en `exports/`: `Tablero_Presupuesto.html` se abre con doble clic, y `detalle/Presupuesto_vs_Real.xlsx` sirve para Excel o Power BI.
 
 - **Es una estimación, no el presupuesto oficial de las empresas.** Ventas: mismo trimestre del año anterior por el crecimiento medio de tres años. Demás líneas: ventas presupuestadas por su peso habitual en ese trimestre.
 - Cada año usa solo informes de años anteriores. El de un año nuevo aparece cuando se publica el cuarto trimestre anterior.
